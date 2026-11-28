@@ -47,6 +47,16 @@ Python, el instalador prepara uno portátil (el oficial de python.org) solo para
 tu clave personal de Nexus (nexusmods.com → Settings → API Keys). El instalador descargará solo
 las traducciones. Sin Premium, Nexus no permite descargar por API y el instalador te guía con enlaces.
 
+### Instalación en una línea
+
+En PowerShell (con Mod Organizer cerrado):
+
+```powershell
+iwr -UseBasicParsing https://github.com/droidsam1/nolvus-es/archive/refs/heads/main.zip -OutFile $env:TEMP\nolvus-es.zip; Expand-Archive $env:TEMP\nolvus-es.zip $HOME -Force; & "$HOME\nolvus-es-main\INSTALAR.bat"
+```
+
+Descarga el repositorio en `%USERPROFILE%\nolvus-es-main` y lanza el instalador. Se puede repetir para actualizar: conserva `NEXUS.txt` y lo ya descargado en `instalacion\`.
+
 Opciones: `INSTALAR.bat --genero femenino` (traducciones que distinguen el sexo del personaje),
 `--instancia "D:\Nolvus\Instances\Nolvus Awakening"`.
 
