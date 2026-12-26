@@ -60,6 +60,24 @@ Descarga el repositorio en `%USERPROFILE%\nolvus-es-main` y lanza el instalador.
 Opciones: `INSTALAR.bat --genero femenino` (traducciones que distinguen el sexo del personaje),
 `--instancia "D:\Nolvus\Instances\Nolvus Awakening"`.
 
+### Traducir lo que falta (sin modelo local)
+
+`INSTALAR.bat` deja en inglés lo que no cubren Bethesda ni las traducciones de Nexus. Puedes traducirlo
+con IA por internet, pagando tú el uso, sin Ollama ni GPU:
+
+1. Ejecuta antes `INSTALAR.bat`.
+2. Cierra Mod Organizer y doble clic en **`TRADUCIR_RESTO.bat`**. La primera vez abre `API.txt`:
+   pega tu clave de [Anthropic](https://console.anthropic.com) u [OpenAI](https://platform.openai.com)
+   (con OpenAI indica también el modelo), guarda y vuelve a ejecutarlo.
+3. Antes de enviar nada muestra cuántos textos y tokens son y pide confirmación.
+
+Por defecto hace **una prueba de 5.000 palabras** (`max_palabras` en `API.txt`). Si el resultado te
+gusta, borra ese número y ejecútalo otra vez. Como referencia, en una instalación probada quedaban
+unas 920.000 palabras; consulta el precio por lotes de tu proveedor antes de enviarlo todo.
+Los lotes pueden tardar horas: se puede cerrar la ventana y volver a ejecutarlo después.
+
+Si vuelves a ejecutar `INSTALAR.bat`, ejecuta después `TRADUCIR_RESTO.bat` para recuperar estas traducciones.
+
 ## Qué hay (y qué no) en este repositorio
 
 Solo código, la lista de enlaces a Nexus y documentación. **No contiene texto de ningún juego ni
