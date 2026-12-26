@@ -17,6 +17,10 @@ el la los las de del y que en un una es tu su sus por con para al se no lo le le
 más como pero este esta estos estas ese esa eso fue ser son está están hay muy sin sobre
 cuando donde quien qué cómo también todo toda todos todas otro otra mi mis nos te ya
 """.split())
+# Existen en los dos idiomas ("a", "me", "no"): no cuentan a favor de ninguno.
+_AMBIGUAS = _EN & {"a", "me", "no"}
+_EN -= _AMBIGUAS
+_ES -= _AMBIGUAS
 _ES_CHARS = re.compile(r"[áéíóúñ¿¡ü]", re.I)
 _WORD = re.compile(r"[A-Za-zÁÉÍÓÚÑÜáéíóúñü']+")
 
