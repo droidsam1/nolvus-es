@@ -1,6 +1,6 @@
-# Nolvus ES — Nolvus Awakening 6 en español
+# Traducir Nolvus 6 al español: Nolvus Awakening (Skyrim) — Nolvus ES
 
-Traducción al español (de España) de todo lo traducible en **Nolvus Awakening 6**:
+Traducción al español (de España) del modpack de Skyrim Special Edition **Nolvus Awakening 6**. Cubre todo lo traducible:
 objetos, hechizos, ventajas, misiones, diálogos, libros, mensajes y menús de los mods.
 
 Objetivos:
