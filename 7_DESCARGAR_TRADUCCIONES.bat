@@ -13,8 +13,8 @@ if not defined PY (
   exit /b 1
 )
 
-rem Solo descarga de Nexus las traducciones al español del catálogo (con NEXUS.txt y cuenta Premium,
-rem automáticamente). No crea ni activa nada en Mod Organizer.
+rem Solo consigue las traducciones al español del catálogo (te guía con enlaces a Nexus).
+rem No crea ni activa nada en Mod Organizer.
 %PY% -m nolvus_es.instalador instalar --solo-descargar --si %*
 echo.
 pause

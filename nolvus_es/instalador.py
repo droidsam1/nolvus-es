@@ -4,8 +4,8 @@ Pasos (unos minutos; se puede cortar y repetir):
   1. Encuentra tu instalación de Nolvus y su perfil.
   2. Saca el español oficial de Bethesda de tu propio juego y lo aplica a los registros que
      Nolvus deja en inglés (según catalogo/receta_oficial.json.gz: solo claves, sin texto).
-  3. Descarga de Nexus las traducciones de otros autores: automáticamente si tienes cuenta Premium
-     (clave en NEXUS.txt), o guiándote con enlaces directos si no. Luego las descomprime y
+  3. Te guía con enlaces directos para descargar de Nexus las traducciones de otros autores (la
+     descarga por API está solo en pruebas, ver clave_nexus). Luego las descomprime y
      comprueba registro a registro que son de tu versión de cada mod.
   4. Crea los mods "Nolvus ES - Traduccion" y "Dynamic String Distributor" en Mod Organizer
      y los activa (con copia de seguridad de tu lista de mods).
@@ -31,6 +31,7 @@ import webbrowser
 import zipfile
 from pathlib import Path
 
+from . import __version__
 from .mo2 import Instance
 
 REPO = Path(__file__).resolve().parent.parent
@@ -178,7 +179,10 @@ NEXUS_TXT = REPO / "NEXUS.txt"
 
 
 def clave_nexus() -> str | None:
-    """Clave personal de Nexus (nexusmods.com → Settings → API Keys), en NEXUS.txt o NEXUS_API_KEY."""
+    """Clave de API en NEXUS.txt (línea clave=...) o NEXUS_API_KEY.
+
+    Solo para pruebas del desarrollador: la política de Nexus no permite pedir claves personales a los
+    usuarios de una aplicación pública. No documentarlo para jugadores hasta registrar la app."""
     if os.environ.get("NEXUS_API_KEY"):
         return os.environ["NEXUS_API_KEY"].strip()
     if NEXUS_TXT.exists():
@@ -197,8 +201,8 @@ _lock = threading.Lock()
 def _nexus(path: str, clave: str):
     import urllib.request
     req = urllib.request.Request(f"{NEXUS_API}{path}", headers={
-        "apikey": clave, "Application-Name": "nolvus-es", "Application-Version": "1.0",
-        "User-Agent": "nolvus-es/1.0 (github.com/droidsam1/nolvus-es)"})
+        "apikey": clave, "Application-Name": "nolvus-es", "Application-Version": __version__,
+        "User-Agent": f"nolvus-es/{__version__} (github.com/droidsam1/nolvus-es)"})
     with urllib.request.urlopen(req, timeout=60) as r:
         # Nexus dice en cada respuesta cuántas peticiones quedan: se usan para no pasarse
         h, d = r.headers.get("x-rl-hourly-remaining"), r.headers.get("x-rl-daily-remaining")
@@ -249,7 +253,7 @@ def _descargar_uno(a: dict, clave: str, destino: Path, juego: str) -> int:
         tmp = destino / (nombre + ".parcial")
         with _lock:
             print(f"  descargando {nombre} …", flush=True)
-        with urllib.request.urlopen(urllib.request.Request(uri, headers={"User-Agent": "nolvus-es/1.0"}),
+        with urllib.request.urlopen(urllib.request.Request(uri, headers={"User-Agent": f"nolvus-es/{__version__}"}),
                                     timeout=600) as r, open(tmp, "wb") as f:
             shutil.copyfileobj(r, f, 1 << 20)
         tmp.replace(destino / nombre)
